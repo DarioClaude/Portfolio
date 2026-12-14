@@ -72,7 +72,6 @@ export const projects: Project[] = [
     year: 2024,
     gallery: [
       { src: "/images/gallery/travel/45.jpg", alt: "Travel 45", orientation: "landscape" },
-      { src: "/images/gallery/travel/6.jpg", alt: "Travel 6", orientation: "landscape" },
       { src: "/images/gallery/travel/26.jpg", alt: "Travel 26", orientation: "portrait" },
       { src: "/images/gallery/travel/20.jpg", alt: "Travel 20", orientation: "landscape" },
       { src: "/images/gallery/travel/15.jpg", alt: "Travel 15", orientation: "landscape" },
@@ -97,7 +96,6 @@ export const projects: Project[] = [
       { src: "/images/gallery/travel/22.jpg", alt: "Travel 22", orientation: "landscape" },
       { src: "/images/gallery/travel/8.jpg", alt: "Travel 8", orientation: "landscape" },
       { src: "/images/gallery/travel/25.jpg", alt: "Travel 25", orientation: "landscape" },
-      { src: "/images/gallery/travel/24.jpg", alt: "Travel 24", orientation: "landscape" },
       { src: "/images/gallery/travel/14.jpg", alt: "Travel 14", orientation: "landscape" },
       { src: "/images/gallery/travel/3.jpg", alt: "Travel 3", orientation: "landscape" },
       { src: "/images/gallery/travel/43.jpg", alt: "Travel 43", orientation: "portrait" },
