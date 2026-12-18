@@ -24,6 +24,7 @@ export default function ProjectDetailPage({ params }: Props) {
     <ProjectDetailClient
       slug={project.slug}
       title={project.title}
+      titleKey={project.titleKey}
       gallery={project.gallery}
     />
   );

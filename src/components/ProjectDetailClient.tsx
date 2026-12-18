@@ -7,10 +7,12 @@ import RecentWork from "./RecentWork";
 import WorkFooter from "./WorkFooter";
 import WorkMobileScroll from "./WorkMobileScroll";
 import type { GalleryImage } from "@/lib/projects";
+import { useTranslation } from "@/context/LanguageContext";
 
 interface Props {
   slug: string;
   title: string;
+  titleKey: string;
   gallery: GalleryImage[];
 }
 
@@ -96,7 +98,8 @@ function ViewToggle({ mode, onChange }: { mode: ViewMode; onChange: (m: ViewMode
   );
 }
 
-export default function ProjectDetailClient({ slug, title, gallery }: Props) {
+export default function ProjectDetailClient({ slug, title, titleKey, gallery }: Props) {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<ViewMode>("carousel");
   const [isMobile, setIsMobile] = useState(false);
 
@@ -125,7 +128,7 @@ export default function ProjectDetailClient({ slug, title, gallery }: Props) {
               className="font-bold text-[#1A1A1A] tracking-tight leading-none uppercase whitespace-nowrap"
               style={{ fontSize: "clamp(1.5rem, 4.5vw, 3.5rem)" }}
             >
-              {title}
+              {t(titleKey) || title}
             </h2>
             {!isMobile && <ViewToggle mode={mode} onChange={setMode} />}
           </div>
