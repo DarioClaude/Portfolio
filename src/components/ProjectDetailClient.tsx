@@ -100,7 +100,7 @@ function ViewToggle({ mode, onChange }: { mode: ViewMode; onChange: (m: ViewMode
 
 export default function ProjectDetailClient({ slug, title, titleKey, gallery }: Props) {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<ViewMode>("carousel");
+  const [mode, setMode] = useState<ViewMode>("gallery");
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -137,7 +137,7 @@ export default function ProjectDetailClient({ slug, title, titleKey, gallery }: 
         {mode === "gallery" || isMobile ? (
           <ProjectPhotoGallery images={gallery} />
         ) : (
-          <ProjectGallery images={gallery} />
+          <ProjectGallery images={gallery.filter((item) => item.type !== "video")} />
         )}
       </section>
 

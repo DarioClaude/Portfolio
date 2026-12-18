@@ -2,6 +2,9 @@ export type GalleryImage = {
   src: string;
   alt: string;
   orientation: "landscape" | "portrait";
+  type?: "video";
+  ratio?: number;
+  poster?: string;
 };
 
 export interface Project {

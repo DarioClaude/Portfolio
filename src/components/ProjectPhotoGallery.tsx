@@ -26,6 +26,9 @@ const MOBILE_COLS = 3;
 
 type Cell = { img: GalleryImage; srcIndex: number };
 
+const ratioOf = (img: GalleryImage) =>
+  img.ratio ?? (img.orientation === "landscape" ? L_RATIO : P_RATIO);
+
 function buildRows(images: GalleryImage[], cols: number): Cell[][] {
   const pool: Cell[] = images.map((img, i) => ({ img, srcIndex: i }));
   const rows: Cell[][] = [];
@@ -209,6 +212,11 @@ export default function ProjectPhotoGallery({ images }: Props) {
     return () => window.removeEventListener("resize", check);
   }, []);
 
+  const photos = images.filter((img) => img.type !== "video");
+  const photoIndex = new Map(
+    images.map((img, i) => [i, photos.indexOf(img)] as const),
+  );
+
   const handleClose = useCallback(() => {
     setLightboxIndex(null);
   }, []);
@@ -218,12 +226,12 @@ export default function ProjectPhotoGallery({ images }: Props) {
       setLightboxIndex((prev) => {
         if (prev === null) return null;
         const next = prev + delta;
-        if (next < 0) return images.length - 1;
-        if (next >= images.length) return 0;
+        if (next < 0) return photos.length - 1;
+        if (next >= photos.length) return 0;
         return next;
       });
     },
-    [images.length],
+    [photos.length],
   );
 
   if (images.length === 0) return null;
@@ -237,19 +245,12 @@ export default function ProjectPhotoGallery({ images }: Props) {
         {width > 0 && (
           <div style={{ display: "flex", flexDirection: "column", gap: GAP }}>
             {rows.map((row, ri) => {
-              const ratioSum = row.reduce(
-                (s, cell) =>
-                  s +
-                  (cell.img.orientation === "landscape" ? L_RATIO : P_RATIO),
-                0,
-              );
+              const ratioSum = row.reduce((s, cell) => s + ratioOf(cell.img), 0);
               let h = (width - (row.length - 1) * GAP) / ratioSum;
               const fullCols = rows[0].length;
               if (row.length < fullCols) {
                 const firstFullRatioSum = rows[0].reduce(
-                  (s, cell) =>
-                    s +
-                    (cell.img.orientation === "landscape" ? L_RATIO : P_RATIO),
+                  (s, cell) => s + ratioOf(cell.img),
                   0,
                 );
                 h = Math.min(h, (width - (fullCols - 1) * GAP) / firstFullRatioSum);
@@ -258,11 +259,8 @@ export default function ProjectPhotoGallery({ images }: Props) {
               return (
                 <div key={ri} style={{ display: "flex", gap: GAP }}>
                   {row.map((cell, ci) => {
-                    const ratio =
-                      cell.img.orientation === "landscape"
-                        ? L_RATIO
-                        : P_RATIO;
-                    const w = h * ratio;
+                    const w = h * ratioOf(cell.img);
+                    const isVideo = cell.img.type === "video";
                     return (
                       <div
                         key={`${ri}-${ci}`}
@@ -270,11 +268,26 @@ export default function ProjectPhotoGallery({ images }: Props) {
                           width: w,
                           height: h,
                           flexShrink: 0,
-                          cursor: "pointer",
+                          cursor: isVideo ? "auto" : "pointer",
                         }}
-                        onClick={() => setLightboxIndex(cell.srcIndex)}
+                        onClick={
+                          isVideo
+                            ? undefined
+                            : () => setLightboxIndex(photoIndex.get(cell.srcIndex) ?? 0)
+                        }
                       >
-                        {cell.img.src ? (
+                        {isVideo ? (
+                          <video
+                            src={cell.img.src}
+                            poster={cell.img.poster}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            controlsList="nodownload"
+                            className="w-full h-full object-cover bg-black"
+                            aria-label={cell.img.alt}
+                          />
+                        ) : cell.img.src ? (
                           <Image
                             src={cell.img.src}
                             alt={cell.img.alt}
@@ -307,7 +320,7 @@ export default function ProjectPhotoGallery({ images }: Props) {
 
       {lightboxIndex !== null && createPortal(
         <Lightbox
-          images={images}
+          images={photos}
           index={lightboxIndex}
           onClose={handleClose}
           onNavigate={handleNavigate}
