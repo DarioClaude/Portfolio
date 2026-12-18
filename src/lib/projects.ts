@@ -289,6 +289,7 @@ export const projects: Project[] = [
       { src: "/images/gallery/horse-racing/7.jpg", alt: "Horse Racing 7", orientation: "portrait" },
       { src: "/images/gallery/horse-racing/8.jpg", alt: "Horse Racing 8", orientation: "landscape" },
       { src: "/images/gallery/horse-racing/9.jpg", alt: "Horse Racing 9", orientation: "landscape" },
+      { src: "/images/gallery/horse-racing/video.mp4", alt: "Meeting Hiver Pau", orientation: "landscape", type: "video", ratio: 4 / 3, poster: "/images/gallery/horse-racing/video-poster.jpg" },
     ],
   },
 ];
