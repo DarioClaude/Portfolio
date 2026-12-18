@@ -262,6 +262,32 @@ export const projects: Project[] = [
       { src: "/images/gallery/collaborations/13.jpg", alt: "Collaborations 13", orientation: "landscape" },
     ],
   },
+  {
+    id: 8,
+    slug: "horse-racing",
+    title: "Horse Racing",
+    titleKey: "project.horseracing.title",
+    imagePath: "/images/gallery/horse-racing/1.jpg",
+    coverPath: "/images/gallery/horse-racing/5.jpg",
+    bg: "bg-neutral-800",
+    accent: "white",
+    textColor: "text-white",
+    descriptionKey: "project.horseracing.desc",
+    category: "Sports",
+    clients: ["Dario Tonini"],
+    year: 2024,
+    gallery: [
+      { src: "/images/gallery/horse-racing/1.jpg", alt: "Horse Racing 1", orientation: "landscape" },
+      { src: "/images/gallery/horse-racing/2.jpg", alt: "Horse Racing 2", orientation: "portrait" },
+      { src: "/images/gallery/horse-racing/3.jpg", alt: "Horse Racing 3", orientation: "landscape" },
+      { src: "/images/gallery/horse-racing/4.jpg", alt: "Horse Racing 4", orientation: "portrait" },
+      { src: "/images/gallery/horse-racing/5.jpg", alt: "Horse Racing 5", orientation: "portrait" },
+      { src: "/images/gallery/horse-racing/6.jpg", alt: "Horse Racing 6", orientation: "landscape" },
+      { src: "/images/gallery/horse-racing/7.jpg", alt: "Horse Racing 7", orientation: "portrait" },
+      { src: "/images/gallery/horse-racing/8.jpg", alt: "Horse Racing 8", orientation: "landscape" },
+      { src: "/images/gallery/horse-racing/9.jpg", alt: "Horse Racing 9", orientation: "landscape" },
+    ],
+  },
 ];
 
 export const carouselProjects = [
@@ -270,5 +296,5 @@ export const carouselProjects = [
   { slug: "rugby", title: "STUDIO ARCT", imagePath: "/images/photo3.jpg" },
   { slug: "tour-de-france", title: "KORA", imagePath: "/images/photo4.jpg" },
   { slug: "running", title: "STUDIO 17", imagePath: "/images/photo5.jpg" },
-  { slug: "others-sports", title: "SHIP STUDIO", imagePath: "/images/photo6.jpg" },
+  { slug: "horse-racing", title: "SHIP STUDIO", imagePath: "/images/photo6.jpg" },
 ];
