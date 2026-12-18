@@ -232,7 +232,6 @@ export const projects: Project[] = [
       { src: "/images/gallery/others-sports/2.jpg", alt: "Others Sports 2", orientation: "landscape" },
       { src: "/images/gallery/others-sports/8.jpg", alt: "Others Sports 8", orientation: "portrait" },
       { src: "/images/gallery/others-sports/10.jpg", alt: "Others Sports 10", orientation: "portrait" },
-      { src: "/images/gallery/others-sports/3.jpg", alt: "Others Sports 3", orientation: "landscape" },
       { src: "/images/gallery/others-sports/7.jpg", alt: "Others Sports 7", orientation: "landscape" },
       { src: "/images/gallery/others-sports/11.jpg", alt: "Others Sports 11", orientation: "portrait" },
       { src: "/images/gallery/others-sports/4.jpg", alt: "Others Sports 4", orientation: "landscape" },
