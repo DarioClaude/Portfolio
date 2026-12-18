@@ -41,7 +41,7 @@ export const projects: Project[] = [
     year: 2024,
     gallery: [
       { src: "/images/gallery/football/4.jpg", alt: "Football 4", orientation: "portrait" },
-      { src: "/images/gallery/football/2.jpg", alt: "Football 2", orientation: "landscape" },
+      { src: "/images/gallery/football/19.jpg", alt: "Football 19", orientation: "landscape" },
       { src: "/images/gallery/football/6.jpg", alt: "Football 6", orientation: "portrait" },
       { src: "/images/gallery/football/5.jpg", alt: "Football 5", orientation: "portrait" },
       { src: "/images/gallery/football/1.jpg", alt: "Football 1", orientation: "portrait" },
@@ -58,6 +58,12 @@ export const projects: Project[] = [
       { src: "/images/gallery/football/15.jpg", alt: "Football 15", orientation: "portrait" },
       { src: "/images/gallery/football/16.jpg", alt: "Football 16", orientation: "portrait" },
       { src: "/images/gallery/football/18.jpg", alt: "Football 18", orientation: "portrait" },
+      { src: "/images/gallery/football/20.jpg", alt: "Football 20", orientation: "portrait" },
+      { src: "/images/gallery/football/23.jpg", alt: "Football 23", orientation: "landscape" },
+      { src: "/images/gallery/football/21.jpg", alt: "Football 21", orientation: "portrait" },
+      { src: "/images/gallery/football/25.jpg", alt: "Football 25", orientation: "landscape" },
+      { src: "/images/gallery/football/22.jpg", alt: "Football 22", orientation: "portrait" },
+      { src: "/images/gallery/football/24.jpg", alt: "Football 24", orientation: "portrait" },
     ],
   },
   {
