@@ -296,5 +296,5 @@ export const carouselProjects = [
   { slug: "rugby", title: "STUDIO ARCT", imagePath: "/images/photo3.jpg" },
   { slug: "tour-de-france", title: "KORA", imagePath: "/images/photo4.jpg" },
   { slug: "running", title: "STUDIO 17", imagePath: "/images/photo5.jpg" },
-  { slug: "horse-racing", title: "SHIP STUDIO", imagePath: "/images/photo6.jpg" },
+  { slug: "others-sports", title: "SHIP STUDIO", imagePath: "/images/photo6.jpg" },
 ];
