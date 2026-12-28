@@ -319,10 +319,10 @@ export const projects: Project[] = [
 ];
 
 export const carouselProjects = [
-  { slug: "football", title: "MARLAY", imagePath: "/images/photo1.jpg" },
-  { slug: "travel", title: "GARDEN", imagePath: "/images/photo2.jpg" },
-  { slug: "rugby", title: "STUDIO ARCT", imagePath: "/images/photo3.jpg" },
-  { slug: "tour-de-france", title: "KORA", imagePath: "/images/photo4.jpg" },
-  { slug: "running", title: "STUDIO 17", imagePath: "/images/photo5.jpg" },
-  { slug: "others-sports", title: "SHIP STUDIO", imagePath: "/images/photo6.jpg" },
+  { slug: "football", title: "Dario Tonini — Travel", imagePath: "/images/photo1.jpg" },
+  { slug: "travel", title: "Dario Tonini — Football", imagePath: "/images/photo2.jpg" },
+  { slug: "rugby", title: "Dario Tonini — Portrait", imagePath: "/images/photo3.jpg" },
+  { slug: "tour-de-france", title: "Dario Tonini — Photography", imagePath: "/images/photo4.jpg" },
+  { slug: "running", title: "Dario Tonini — Rugby", imagePath: "/images/photo5.jpg" },
+  { slug: "others-sports", title: "Dario Tonini — Horse Racing", imagePath: "/images/photo6.jpg" },
 ];
